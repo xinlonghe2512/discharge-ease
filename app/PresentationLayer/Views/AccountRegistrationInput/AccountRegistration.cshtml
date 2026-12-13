@@ -1,0 +1,164 @@
+﻿@{
+    ViewData["Title"] = "Account Registration Page";
+}
+<h1>@ViewData["Title"]</h1>
+
+<style>
+    .btn-full-width {
+        width: 100%;
+    }
+</style>
+
+@if (TempData["FailureMessage"] != null)
+{
+    <div class="alert alert-danger">
+        @TempData["FailureMessage"]
+    </div>
+}
+
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="text-center">Account Registration</h3>
+                </div>
+                <div class="card-body">
+                    <form id="registerForm" asp-action="AccountRegistration" asp-controller="AccountRegistrationInput" method="post">
+                        <div class="text-center mb-3">
+                            <h5>Account Credential</h5>
+                        </div>
+
+                        <div class="form-group mb-3">
+                            <label for="identifier">Identifier</label>
+                            <input type="text" class="form-control" name="identifier" id="identifier" placeholder="Your Identifier" value="@TempData["Identifier"]" required>
+                        </div>
+
+                        <div class="form-group mb-3">
+                            <label for="password">Password</label>
+                            <div class="input-group">
+                                <input type="password" class="form-control" name="password" id="password" placeholder="Your Password" required>
+                                <div class="input-group-append">
+                                    <button class="btn btn-outline-secondary" type="button" id="togglePassword">
+                                        <i class="fa fa-eye" aria-hidden="true"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group mb-3">
+                            <label for="confirmPassword">Confirm Password</label>
+                            <div class="input-group">
+                                <input type="password" class="form-control" name="confirmPassword" id="confirmPassword" placeholder="Confirm Password" required>
+                                <div class="input-group-append">
+                                    <button class="btn btn-outline-secondary" type="button" id="toggleConfirmPassword">
+                                        <i class="fa fa-eye" aria-hidden="true"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group mb-3">
+                            <label for="selectedRole">Select Role</label>
+                            <select class="form-select" name="selectedRole" id="selectedRole" required>
+                                <option value="Patient">Patient</option>
+                                <option value="PatientCaregiver">Patient Caregiver</option>
+                                <option value="Doctor">Doctor</option>
+                                <option value="Nurse">Nurse</option>
+                                <option value="Administrator">Administrator</option>
+                            </select>
+                        </div>
+
+                        <div class="text-center mb-3">
+                            <h5>Personal Information</h5>
+                        </div>
+
+                        <div class="form-group mb-3">
+                            <label for="fullName">Full Name</label>
+                            <input type="text" class="form-control" name="fullName" id="fullName" placeholder="Your Full Name" value="@TempData["FullName"]" required>
+                        </div>
+
+                        <div class="form-group mb-3">
+                            <label for="nationality">Nationality</label>
+                            <input type="text" class="form-control" name="nationality" id="nationality" placeholder="Your Nationality" value="@TempData["Nationality"]" required>
+                        </div>
+
+                        <div class="form-group mb-3">
+                            <label for="identityNumber">Identity No.</label>
+                            <input type="text" class="form-control" name="identityNumber" id="identityNumber" placeholder="Your Citizen ID / Personal ID / NRIC" value="@TempData["IdentityNumber"]" required>
+                        </div>
+
+                        <div class="form-group mb-3">
+                            <label for="emailAddress">Email Address</label>
+                            <input type="email" class="form-control" name="emailAddress" id="emailAddress" placeholder="Your Email Address" value="@TempData["EmailAddress"]" required>
+                        </div>
+
+                        <div class="form-group mb-3">
+                            <label for="phoneNumber">Phone Number</label>
+                            <input type="tel" class="form-control" name="phoneNumber" id="phoneNumber" pattern="[0-9]+" placeholder="Your Phone Number" value="@TempData["PhoneNumber"]" required>
+                        </div>
+
+                        <div class="form-group mb-3">
+                            <label for="preferredNotificationPlatform">Preferred Notification Platform</label>
+                            <select class="form-select" name="preferredNotificationPlatform" id="preferredNotificationPlatform" required>
+                                <option value="Email">Email</option>
+                                <option value="SMS">SMS</option>
+                            </select>
+                        </div>
+
+                        <div class="text-center mt-5">
+                            <button type="submit" class="btn btn-primary btn-full-width">Register</button>
+                        </div>
+                    </form>
+
+                    <div class="text-center mt-3">
+                        <p>Already have an account? <a href="@Url.Action("AccountLogin", "AccountLoginInput")">Login</a></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    document.getElementById('registerForm').addEventListener('submit', function (event) {
+        // Prevent the default form submission behavior
+        event.preventDefault();
+
+        // Display a confirmation dialog
+        var confirmed = confirm('Are you sure you want to proceed with the account registration?');
+
+        // If the user confirms, submit the form
+        if (confirmed) {
+            document.getElementById('registerForm').submit();
+        }
+    });
+</script>
+
+<script>
+    const togglePassword = document.querySelector('#togglePassword');
+    const password = document.querySelector('#password');
+
+    togglePassword.addEventListener('click', function (e) {
+        // toggle the type attribute
+        const type = password.getAttribute('type') === 'password' ? 'text' : 'password';
+        password.setAttribute('type', type);
+        // toggle the eye icon
+        this.querySelector('i').classList.toggle('fa-eye');
+        this.querySelector('i').classList.toggle('fa-eye-slash');
+    });
+</script>
+
+<script>
+    const toggleConfirmPassword = document.querySelector('#toggleConfirmPassword');
+    const confirmPassword = document.querySelector('#confirmPassword');
+
+    toggleConfirmPassword.addEventListener('click', function (e) {
+        // toggle the type attribute
+        const type = confirmPassword.getAttribute('type') === 'password' ? 'text' : 'password';
+        confirmPassword.setAttribute('type', type);
+        // toggle the eye icon
+        this.querySelector('i').classList.toggle('fa-eye');
+        this.querySelector('i').classList.toggle('fa-eye-slash');
+    });
+</script>

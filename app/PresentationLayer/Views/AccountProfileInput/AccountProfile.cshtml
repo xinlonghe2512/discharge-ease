@@ -1,0 +1,98 @@
+﻿@{
+    ViewData["Title"] = "Account Profile Page";
+    var fullName = ViewData["FullName"] as string;
+    var Nric = ViewData["NRIC"] as string;
+    var Nationality = ViewData["Nationality"] as string;
+    var identityNumber = ViewData["IdentityNumber"] as string;
+    var EmailAddress = ViewData["EmailAddress"] as string;
+    var PhoneNumber = ViewData["PhoneNumber"] as string;
+    var PreferredNotificationPlatform = ViewData["PreferredNotificationPlatform"] as string;
+}
+<h1>@ViewData["Title"]</h1>
+
+<style>
+    .btn-full-width {
+        width: 100%;
+    }
+</style>
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success">
+        @TempData["SuccessMessage"]
+    </div>
+}
+
+@if (TempData["FailureMessage"] != null)
+{
+    <div class="alert alert-danger">
+        @TempData["FailureMessage"]
+    </div>
+}
+
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="text-center">Personal Information</h3>
+                </div>
+                <div class="card-body">
+                    <form id="profileInfoForm" asp-action="AccountProfile" asp-controller="AccountProfileInput" method="post">
+                        <div class="form-group mb-3">
+                            <label for="fullName">Full Name</label>
+                            <input type="text" class="form-control" name="fullName" id="fullName" placeholder="Your Full Name" value="@fullName" required>
+                        </div>
+
+                        <div class="form-group mb-3">
+                            <label for="nationality">Nationality</label>
+                            <input type="text" class="form-control" value="@Nationality" readonly required>
+                        </div>
+
+                        <div class="form-group mb-3">
+                            <label for="identityNumber">Identity No.</label>
+                            <input type="text" class="form-control" value="@identityNumber" readonly required>
+                        </div>
+
+                        <div class="form-group mb-3">
+                            <label for="emailAddress">Email Address</label>
+                            <input type="email" class="form-control" name="emailAddress" id="emailAddress" placeholder="Your Email Address" value="@EmailAddress" required>
+                        </div>
+
+                        <div class="form-group mb-3">
+                            <label for="phoneNumber">Phone Number</label>
+                            <input type="tel" class="form-control" name="phoneNumber" id="phoneNumber" pattern="[0-9]+" placeholder="Your Phone Number" value="@PhoneNumber" required>
+                        </div>
+
+                        <div class="form-group mb-3">
+                            <label for="preferredNotificationPlatform">Preferred Notification Platform</label>
+                            <select class="form-select" name="preferredNotificationPlatform" id="preferredNotificationPlatform" required>
+                                <option value="Email" selected="@(PreferredNotificationPlatform == "Email")">Email</option>
+                                <option value="SMS" selected="@(PreferredNotificationPlatform == "SMS")">SMS</option>
+                            </select>
+                        </div>
+
+                        <div class="text-center mt-5">
+                            <button type="submit" class="btn btn-success btn-full-width">Update Profile</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    document.getElementById('profileInfoForm').addEventListener('submit', function (event) {
+        // Prevent the default form submission behavior
+        event.preventDefault();
+
+        // Display a confirmation dialog
+        var confirmed = confirm('Are you sure you want to update your profile information?');
+
+        // If the user confirms, submit the form
+        if (confirmed) {
+            document.getElementById('profileInfoForm').submit();
+        }
+    });
+</script>

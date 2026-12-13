@@ -1,0 +1,85 @@
+﻿@{
+    ViewData["Title"] = "Singpass Authentication Page";
+}
+<h1>@ViewData["Title"]</h1>
+
+@if (TempData["FailureMessage"] != null)
+{
+    <div class="alert alert-danger">
+        @TempData["FailureMessage"]
+    </div>
+}
+
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="text-center">Singpass Authentication</h3>
+                </div>
+                <div class="card-body">
+                    <div class="text-center mt-3">
+                        <p>Scan with Singpass app<br>to log in</p>
+                    </div>
+                    <div class="text-center mt-3">
+                        <img src="@ViewBag.QrCodeUri" class="img-thumbnail" style="width: 225px; height: auto;" />
+                    </div>
+                    <div class="text-center mt-5">
+                        <p>For Non-Singaporeans, please login with your<br><a href="@Url.Action("AccountLogin", "AccountLoginInput")">DischargeEase account.</a></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/microsoft-signalr/5.0.6/signalr.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js"></script>
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/2.0.0/jquery.min.js"></script>
+
+<script>
+    const groupId = '@Html.Raw(ViewBag.QRCodeId)';
+
+    const connection = new signalR.HubConnectionBuilder()
+        .withUrl("/singpass-hub")
+        .build();
+
+    connection.start().then(function () {
+        console.log("Connected!");
+        if (groupId) {
+            joinGroup(groupId);
+        } else {
+            console.log("ViewBag.id is null or empty.");
+        }
+    }).catch(function (err) {
+        return console.error(err.toString());
+    });
+
+    connection.on("qrScanned", function (url) {
+        console.log("Redirected!");
+        // Make an AJAX request to call a function in the page controller
+        $.ajax({
+            url: "/SingpassAuthenticationInput/SingpassAuthenticationLogin",
+            method: "POST",
+            success: function (response) {
+                console.log("Successfully called the controller function.");
+
+                // Handle the response if needed
+                window.location.href = response.redirectTo;
+            },
+            error: function (error) {
+                console.error("Error calling the controller function:", error);
+            }
+        });
+    });
+
+    function joinGroup(groupId) {
+        connection.invoke("JoinGroupAsync", groupId)
+            .then(function () {
+                console.log(`Joined group ${groupId}`);
+            })
+            .catch(function (err) {
+                console.error(`Error joining group ${groupId}:`, err.toString());
+            });
+    }
+</script>

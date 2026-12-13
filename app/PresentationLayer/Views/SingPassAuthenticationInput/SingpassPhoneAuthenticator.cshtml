@@ -1,0 +1,58 @@
+﻿@{
+    ViewData["Title"] = "Singpass Phone Authenticator Page";
+}
+<h1>@ViewData["Title"]</h1>
+
+<style>
+    .btn-full-width {
+        width: 100%;
+    }
+</style>
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success">
+        @TempData["SuccessMessage"]
+    </div>
+}
+
+
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="text-center">Authenticate?</h3>
+                </div>
+                <div class="card-body">
+                    <form asp-action="SingpassPhoneAuthenticator">
+                        <input type="submit" value="Yes" class="btn btn-primary btn-full-width" />
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+@{
+    await Html.RenderPartialAsync("_ValidationScriptsPartial");
+}
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/microsoft-signalr/5.0.6/signalr.min.js"></script>
+    <script>
+        const connection = new signalR.HubConnectionBuilder()
+            .withUrl("/singpass-hub")
+            .build();
+
+        connection.start()
+            .then(function () {
+                console.log("Connected!");
+            })
+            .then(function (result) {
+                console.log("Authentication result:", result);
+            })
+            .catch(function (err) {
+                console.error("Connection error:", err.toString());
+            });
+    </script>
+}

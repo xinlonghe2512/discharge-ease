@@ -1,0 +1,19 @@
+﻿@model List<DomainLayer.Entity.Administrator>
+@{
+    ViewData["Title"] = "Home Page";
+}
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success">
+        @TempData["SuccessMessage"]
+    </div>
+}
+
+<!-- ======= Hero Section ======= -->
+<section id="hero" class="d-flex align-items-center">
+    <div class="container">
+        <h1>Welcome to DischargeEase</h1>
+        <h2>We are team of tired students trying to survive the trimester.</h2>
+    </div>
+</section><!-- End Hero -->

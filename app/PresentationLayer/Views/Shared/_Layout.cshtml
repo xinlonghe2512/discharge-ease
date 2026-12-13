@@ -1,0 +1,143 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - PresentationLayer</title>
+
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+
+    <!-- Template Main CSS File -->
+    <link rel="stylesheet" href="~/css/index.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/PresentationLayer.styles.css" asp-append-version="true" />
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css?family=Open+Sans:300,300i,400,400i,600,600i,700,700i|Raleway:300,300i,400,400i,500,500i,600,600i,700,700i|Poppins:300,300i,400,400i,500,500i,600,600i,700,700i" rel="stylesheet">
+
+    <!-- Vendor CSS Files -->
+    <link rel="stylesheet" href="~/Custom/fontawesome-free/css/all.min.css">
+    <link rel="stylesheet" href="~/Custom/animate.css/animate.min.css">
+    <link rel="stylesheet" href="~/Custom/bootstrap-icons/bootstrap-icons.css">
+    <link rel="stylesheet" href="~/Custom/boxicons/css/boxicons.min.css">
+    <link rel="stylesheet" href="~/Custom/glightbox/css/glightbox.min.css">
+    <link rel="stylesheet" href="~/Custom/remixicon/remixicon.css">
+    <link rel="stylesheet" href="~/Custom/swiper/swiper-bundle.min.css">
+</head>
+
+<body>
+    <!--Nav bar start-->
+    <header id="header" style="margin-bottom: 15px;">
+        <div class="container d-flex align-items-center">
+            <h1 class="logo me-auto"><a asp-area="" asp-controller="Home" asp-action="Index">DischargeEase</a></h1>
+            <nav id="navbar" class="navbar order-last order-lg-0">
+                <ul>
+                    <!-- Do asp-area="" and asp-action="" whenever you want to redirect -->
+                    @if (User.Identity.IsAuthenticated)
+                    {
+                        <li><a class="nav-link" asp-area="" asp-controller="Home" asp-action="Index">Home</a></li>
+
+                        if (User.IsInRole("Dummy"))
+                        {
+                            // Nothing for dummy account
+                        }
+                        else
+                        {
+                            if (User.IsInRole("Administrator"))
+                            {
+                                <li><a class="nav-link" asp-area="" asp-controller="AuditLogInput" asp-action="AuditLog">Audit Log</a></li>
+                                <li><a class="nav-link" asp-area="" asp-controller="DeleteAccountInput" asp-action="DeleteAccount">Delete Account</a></li>
+                                <li><a class="nav-link" asp-area="" asp-controller="AccountPasswordResetInput" asp-action="AccountPasswordReset">Reset Account Password</a></li>
+                            }
+                            else if (User.IsInRole("Doctor"))
+                            {
+                                // Add pages
+                            }
+
+                            else if (User.IsInRole("Nurse"))
+                            {
+                                // Add pages
+                            }
+
+                            else if (User.IsInRole("Patient"))
+                            {
+                                // Add pages
+                            }
+
+                            else if (User.IsInRole("PatientCaregiver"))
+                            {
+                                // Add pages
+                            }
+
+                            <li><a class="nav-link" asp-area="" asp-controller="AccountProfileInput" asp-action="AccountProfile">@User.Identity.Name's Profile</a></li>
+                            <li><a class="nav-link" asp-area="" asp-controller="AccountChangePasswordInput" asp-action="AccountChangePassword">Change Password</a></li>
+                        }
+
+                        <li><form asp-area="" asp-controller="AccountLoginInput" asp-action="AccountLogout" method="post">
+                            <button type="submit" class="btn btn-danger delete-btn">Log out</button>
+                        </form></li>
+                    }
+                    else {
+                        <li><a class="nav-link" asp-area="" asp-controller="SingpassAuthenticationInput" asp-action="SingpassAuthentication">Singpass Login</a></li>
+                        <li><a class="nav-link" asp-area="" asp-controller="AccountLoginInput" asp-action="AccountLogin">Account Login</a></li>
+                        <li><a class="nav-link" asp-area="" asp-controller="AccountRegistrationInput" asp-action="AccountRegistration">Register Account</a></li>
+                    }
+                </ul>
+                <i class="bi bi-list mobile-nav-toggle"></i>
+            </nav><!-- .navbar end -->
+
+        </div>
+    </header><!-- End Header -->
+
+    <div class="container">
+        <main role="main" id="main" class="pb-3">
+            @RenderBody()
+        </main>
+    </div>
+
+    <footer id="footer">
+
+        <div class="footer-top">
+            <div class="container">
+                <div class="row">
+
+                    <div class="col-lg-4 col-md-12 footer-contact">
+                        <h3>DischargeEase</h3>
+                        <p>
+                            172 Ang Mo Kio Ave 8<br>
+                            Singapore, SG 567739<br>
+                            Singapore <br><br>
+                            <strong>Phone:</strong> +65 6592 1189<br>
+                            <strong>Email:</strong> sit@example.com.sg<br>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="container d-md-flex py-4">
+
+            <div class="me-md-auto text-center text-md-start">
+                <div class="copyright">
+                    &copy; Copyright <strong><span>DischargeEase</span></strong>. All Rights Reserved
+                </div>
+
+            </div>
+        </div>
+    </footer><!-- End Footer -->
+    <!-- Vendor JS Files -->
+    <script src="~/Custom/purecounter/purecounter_vanilla.js"></script>
+    <script src="~/Custom/glightbox/js/glightbox.min.js"></script>
+    <script src="~/Custom/swiper/swiper-bundle.min.js"></script>
+
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script src="~/lib/jquery-validation/dist/jquery.validate.min.js"></script>
+    <script src="~/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.min.js"></script>
+
+    <!-- Template Main JS File -->
+    <script src="~/js/main.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

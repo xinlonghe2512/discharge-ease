@@ -1,0 +1,88 @@
+﻿@{
+    ViewData["Title"] = "Account Login Page";
+}
+<h1>@ViewData["Title"]</h1>
+
+<style>
+    .btn-full-width {
+        width: 100%;
+    }
+</style>
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success">
+        @TempData["SuccessMessage"]
+    </div>
+}
+
+@if (TempData["FailureMessage"] != null)
+{
+    <div class="alert alert-danger">
+        @TempData["FailureMessage"]
+    </div>
+}
+
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="text-center">Account Login</h3>
+                </div>
+                <div class="card-body">
+                    <form asp-action="AccountLogin" asp-controller="AccountLoginInput" method="post">
+                        <div class="form-group mb-3">
+                            <label for="identifier">Identifier</label>
+                            <input type="text" class="form-control" name="identifier" id="identifier" placeholder="Your Identifier" required>
+                        </div>
+
+                        <div class="form-group mb-3">
+                            <label for="password">Password</label>
+                            <div class="input-group">
+                                <input type="password" class="form-control" name="password" id="password" placeholder="Your Password" required>
+                                <div class="input-group-append">
+                                    <button class="btn btn-outline-secondary" type="button" id="togglePassword">
+                                        <i class="fa fa-eye" aria-hidden="true"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group mb-3">
+                            <label for="selectedRole">Select Role</label>
+                            <select class="form-select" name="selectedRole" id="selectedRole">
+                                <option value="Patient">Patient</option>
+                                <option value="PatientCaregiver">Patient Caregiver</option>
+                                <option value="Doctor">Doctor</option>
+                                <option value="Nurse">Nurse</option>
+                                <option value="Administrator">Administrator</option>
+                            </select>
+                        </div>
+
+                        <div class="text-center mt-5">
+                            <button type="submit" class="btn btn-primary btn-full-width">Login</button>
+                        </div>
+                    </form>
+                    <div class="text-center mt-3">
+                        <p>For Singapore Citizens or Singapore Permanent Residents (PR), please login with your <a href="@Url.Action("SingpassAuthentication", "SingpassAuthenticationInput")">Singpass account.</a></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    const togglePassword = document.querySelector('#togglePassword');
+    const password = document.querySelector('#password');
+
+    togglePassword.addEventListener('click', function (e) {
+        // toggle the type attribute
+        const type = password.getAttribute('type') === 'password' ? 'text' : 'password';
+        password.setAttribute('type', type);
+        // toggle the eye icon
+        this.querySelector('i').classList.toggle('fa-eye');
+        this.querySelector('i').classList.toggle('fa-eye-slash');
+    });
+</script>

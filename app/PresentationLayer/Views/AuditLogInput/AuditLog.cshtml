@@ -1,0 +1,130 @@
+﻿@{
+    ViewData["Title"] = "Audit Log Page";
+    int auditCount = 1;
+    var auditLogs = ViewData["AuditLogs"] as IEnumerable<Audit>;
+    var pageNumber = ViewData["PageNumber"] as int?;
+    var totalPages = ViewData["TotalPages"] as int?;
+    var hasPreviousPage = ViewData["HasPreviousPage"] as bool?;
+    var hasNextPage = ViewData["HasNextPage"] as bool?;
+}
+<h1>@ViewData["Title"]</h1>
+
+<style>
+    .pagination .page-link {
+        background-color: #343a40; /* Dark gray background color */
+        border-color: #343a40; /* Dark gray border color */
+        color: #ffffff; /* White text color */
+    }
+
+    .pagination .page-item.active .page-link {
+        background-color: #000000; /* Black background color for active page */
+        border-color: #000000; /* Black border color for active page */
+    }
+
+    .pagination .page-link:hover {
+        background-color: #007bff; /* Primary color on hover */
+        border-color: #007bff; /* Primary color border on hover */
+        color: #ffffff; /* White text color on hover */
+    }
+</style>
+
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-12">
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="text-center">Audit Logs</h3>
+                </div>
+                <div class="card-body p-4">
+                    <div class="row">
+                        <div class="col-md-12 mt-4">
+                            <div class="table-responsive">
+                                <table class="table">
+                                    <thead>
+                                        <tr>
+                                            <th>ID</th>
+                                            <th>Action Type</th>
+                                            <th>Action Performed</th>
+                                            <th>Action Description</th>
+                                            <th>Action By</th>
+                                            <th>DateTime</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        @if (auditLogs != null)
+                                        {
+                                            @if (auditLogs.Count() > 0)
+                                            {
+                                                foreach (var audit in auditLogs)
+                                                {
+                                                    <tr>
+                                                        <td>@auditCount</td>
+                                                        <td>@audit.ActionType</td>
+                                                        <td>@audit.ActionPerformed</td>
+                                                        <td>@audit.ActionDescription</td>
+                                                        <td>@audit.ActionBy</td>
+                                                        <td>@audit.ActionTimestamp</td>
+                                                    </tr>
+                                                    auditCount++;
+                                                }
+                                            }
+                                            else
+                                            {
+                                                <tr>
+                                                    <td colspan="4">No audit records found.</td>
+                                                </tr>
+                                            }
+                                        }
+                                        else
+                                        {
+                                            <tr>
+                                                <td colspan="4">Error retrieving from database. Please try again later.</td>
+                                            </tr>
+                                        }
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Pagination -->
+                    <div class="row">
+                        <div class="col-md-12">
+                            <nav aria-label="Page navigation">
+                                <ul class="pagination justify-content-center">
+                                    @if (hasPreviousPage.GetValueOrDefault(false))
+                                    {
+                                        <li class="page-item text-dark">
+                                            <a class="page-link" href="?pageNumber=@(pageNumber - 1)" aria-label="Previous">
+                                                <span aria-hidden="true">Previous</span>
+                                                <span class="sr-only">Previous</span>
+                                            </a>
+                                        </li>
+                                    }
+                                    @if (ViewData["TotalPages"] != null)
+                                    {
+                                        @for (int i = 1; i <= (int)ViewData["TotalPages"]; i++)
+                                        {
+                                            <li class="page-item @(i == (int)ViewData["PageNumber"] ? "active" : "")">
+                                                <a class="page-link" href="?pageNumber=@i">@i</a>
+                                            </li>
+                                        }
+                                    }
+                                    @if (hasNextPage.GetValueOrDefault(false))
+                                    {
+                                        <li class="page-item">
+                                            <a class="page-link" href="?pageNumber=@(pageNumber + 1)" aria-label="Next">
+                                                <span aria-hidden="true">Next</span>
+                                                <span class="sr-only">Next</span>
+                                            </a>
+                                        </li>
+                                    }
+                                </ul>
+                            </nav>
+                        </div>
+                    </div>
+                    <!-- End Pagination -->
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
